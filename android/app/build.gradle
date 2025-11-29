@@ -1,0 +1,49 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.surveillance"
+    
+    ndkVersion = flutter.ndkVersion
+
+    compileSdkVersion 35// Assure-toi que c'est au moins 33 (ou plus récent)
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true // Active le desugaring
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+defaultConfig {
+        applicationId = "com.example.surveillance"
+        minSdkVersion 26// Assure-toi que minSdkVersion est au moins 21
+        targetSdkVersion 35
+        versionCode 1
+        versionName "1.0"
+    }
+  
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.0" // Si Kotlin est utilisé
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4' // Dépendance pour le desugaring
+}
